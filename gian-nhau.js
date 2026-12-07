@@ -12,13 +12,16 @@
     const sharedValue = sharedParams.get(key);
     const saved = localStorage.getItem(`gian-nhau-${field.id}`);
     field.value = hasSharedTime ? (sharedValue || '') : (saved || '');
-    field.addEventListener('input', () => {
+    const saveField = () => {
       if (field.value) localStorage.setItem(`gian-nhau-${field.id}`, field.value);
       else localStorage.removeItem(`gian-nhau-${field.id}`);
       updateShareLink();
       if (field === startField) updateStartDate();
       updateTimer();
-    });
+    };
+    field.addEventListener('input', saveField);
+    field.addEventListener('change', saveField);
+    field.addEventListener('blur', saveField);
   });
 
   function updateShareLink() {
@@ -32,6 +35,8 @@
     } catch (_) {
       window.location.hash = params.toString();
     }
+    const preview = document.getElementById('share-url-preview');
+    if (preview) preview.value = window.location.href;
   }
 
   function showBlank() {
@@ -90,21 +95,30 @@
 
   document.querySelectorAll('.copy-link-button').forEach(button => {
     button.addEventListener('click', async () => {
+      const originalLabel = button.dataset.label || button.textContent;
+      button.dataset.label = originalLabel;
+      updateShareLink();
+      const shareUrl = window.location.href;
       try {
-        await navigator.clipboard.writeText(window.location.href);
+        await navigator.clipboard.writeText(shareUrl);
+        button.textContent = 'Đã sao chép link ✓';
+        setTimeout(() => { button.textContent = originalLabel; }, 1800);
       } catch (_) {
-        const temp = document.createElement('textarea');
-        temp.value = window.location.href;
-        temp.style.position = 'fixed';
-        temp.style.opacity = '0';
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand('copy');
-        temp.remove();
+        let fallback = button.parentElement.querySelector('.share-url-fallback');
+        if (!fallback) {
+          fallback = document.createElement('input');
+          fallback.className = 'share-url-fallback';
+          fallback.type = 'text';
+          fallback.readOnly = true;
+          fallback.setAttribute('aria-label', 'Link chia sẻ, nhấn giữ để sao chép');
+          button.insertAdjacentElement('afterend', fallback);
+        }
+        fallback.value = shareUrl;
+        fallback.hidden = false;
+        fallback.focus();
+        fallback.select();
+        button.textContent = 'Link hiện bên dưới ↓';
       }
-      const label = button.textContent;
-      button.textContent = 'Đã sao chép link ✓';
-      setTimeout(() => { button.textContent = label; }, 1800);
     });
   });
 
@@ -117,6 +131,7 @@
   document.getElementById('close-settings').addEventListener('click', closeSettings);
   backdrop.addEventListener('click', event => { if (event.target === backdrop) closeSettings(); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && !backdrop.hidden) closeSettings(); });
+  updateShareLink();
   updateStartDate();
   updateTimer();
 
