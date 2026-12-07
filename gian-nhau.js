@@ -5,16 +5,34 @@
   const units = ['days', 'hours', 'minutes', 'seconds'].map(id => document.getElementById(id));
   let tick;
 
+  const sharedParams = new URLSearchParams(window.location.hash.slice(1));
+  const hasSharedTime = sharedParams.has('start') || sharedParams.has('end');
   [startField, endField].forEach(field => {
+    const key = field === startField ? 'start' : 'end';
+    const sharedValue = sharedParams.get(key);
     const saved = localStorage.getItem(`gian-nhau-${field.id}`);
-    if (saved) field.value = saved;
+    field.value = hasSharedTime ? (sharedValue || '') : (saved || '');
     field.addEventListener('input', () => {
       if (field.value) localStorage.setItem(`gian-nhau-${field.id}`, field.value);
       else localStorage.removeItem(`gian-nhau-${field.id}`);
+      updateShareLink();
       if (field === startField) updateStartDate();
       updateTimer();
     });
   });
+
+  function updateShareLink() {
+    const params = new URLSearchParams();
+    if (startField.value) params.set('start', startField.value);
+    if (endField.value) params.set('end', endField.value);
+    const nextUrl = new URL(window.location.href);
+    nextUrl.hash = params.toString();
+    try {
+      window.history.replaceState(null, '', nextUrl.href);
+    } catch (_) {
+      window.location.hash = params.toString();
+    }
+  }
 
   function showBlank() {
     units.forEach(unit => { unit.textContent = '—'; });
@@ -65,8 +83,29 @@
       field.value = '';
       localStorage.removeItem(`gian-nhau-${field.id}`);
     });
+    updateShareLink();
     updateStartDate();
     updateTimer();
+  });
+
+  document.querySelectorAll('.copy-link-button').forEach(button => {
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+      } catch (_) {
+        const temp = document.createElement('textarea');
+        temp.value = window.location.href;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        temp.remove();
+      }
+      const label = button.textContent;
+      button.textContent = 'Đã sao chép link ✓';
+      setTimeout(() => { button.textContent = label; }, 1800);
+    });
   });
 
   const backdrop = document.getElementById('settings-backdrop');
