@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="vi">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff1f2">
-  <title>Đồng hồ giận nhau 🐶🐯</title>
+  <title>生气 😤🐯🐷</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -23,65 +23,65 @@
   </div>
   <main class="page-shell">
     <section class="timer-card" aria-live="polite">
-      <span class="anger-spark spark-left" aria-hidden="true">💢</span>
-      <span class="anger-spark spark-right" aria-hidden="true">⚡</span>
-      <span class="anger-spark spark-bottom" aria-hidden="true">💭</span>
-      <div class="date-stamp"><span>✦</span> <span id="date-stamp">NGÀY BẮT ĐẦU CHƯA CHỌN</span> <span>✦</span></div>
-      <h1 class="couple-title">Đang giận nhau <span>💢</span></h1>
-      <p class="couple-subtitle">ĐẾM TỪNG GIÂY CHỜ LÀM HÒA</p>
+      <span class="anger-spark spark-left" aria-hidden="true">😡</span>
+      <span class="anger-spark spark-right" aria-hidden="true">🤬</span>
+      <span class="anger-spark spark-bottom" aria-hidden="true">😤</span>
+      <div class="date-stamp"><span>✦</span> <span id="date-stamp">尚未选择开始日期</span> <span>✦</span></div>
+      <h1 class="couple-title">狗男人又欺负我 <span>💢</span></h1>
+      <p class="couple-subtitle">数着每一秒，等你来和好</p>
       <div class="card-divider"></div>
-      <span class="start-date-caption">BẮT ĐẦU GIẬN TỪ</span>
-      <div class="start-date-value" id="start-date-value">Chọn thời gian ở biểu tượng lịch</div>
-      <div class="avatar-row" aria-label="Hai người đang giận nhau">
-        <div class="avatar avatar-dog" aria-label="Bạn Chó">🐶</div>
+      <span class="start-date-caption">从这时开始生气</span>
+      <div class="start-date-value" id="start-date-value">点击日历图标选择时间</div>
+      <div class="avatar-row" aria-label="两个人正在闹别扭">
+        <div class="avatar avatar-tiger" aria-label="小老虎">🐯</div>
         <div class="heart-break" aria-hidden="true">💗<i>⚡</i>💗</div>
-        <div class="avatar avatar-tiger" aria-label="Bạn Hổ">🐯</div>
+        <div class="avatar avatar-pig" aria-label="小猪">🐷</div>
       </div>
       <div class="timer-panel">
-        <span class="timer-panel-label">THỜI GIAN CHIẾN TRANH LẠNH</span>
-        <div class="timer" aria-label="Thời gian giận nhau">
-          <div class="time-unit"><strong id="days">—</strong><span>ngày</span></div>
+        <span class="timer-panel-label">冷战持续时间</span>
+        <div class="timer" aria-label="闹别扭的时间">
+          <div class="time-unit"><strong id="days">—</strong><span>天</span></div>
           <span class="colon">:</span>
-          <div class="time-unit"><strong id="hours">—</strong><span>giờ</span></div>
+          <div class="time-unit"><strong id="hours">—</strong><span>小时</span></div>
           <span class="colon">:</span>
-          <div class="time-unit"><strong id="minutes">—</strong><span>phút</span></div>
+          <div class="time-unit"><strong id="minutes">—</strong><span>分钟</span></div>
           <span class="colon">:</span>
-          <div class="time-unit"><strong id="seconds">—</strong><span>giây</span></div>
+          <div class="time-unit"><strong id="seconds">—</strong><span>秒</span></div>
         </div>
-        <p class="total-seconds">Số giây giận nhau <strong id="total-seconds">—</strong></p>
+        <p class="total-seconds">狗男人不理我：<strong id="total-seconds">—</strong></p>
       </div>
-      <p class="timer-favorite">Giận thì giận, vẫn nhớ nhau đó nha 🫶</p>
-      <button class="copy-link-button main-copy-link" type="button">↗ Sao chép link</button>
-      <button class="time-settings-button" id="open-settings" type="button" aria-label="Chỉnh thời gian" title="Chỉnh thời gian">🗓️</button>
+      <p class="timer-favorite">生气归生气，还是会想你哦 🫶</p>
+      <button class="copy-link-button main-copy-link" type="button">↗ 复制链接</button>
+      <button class="time-settings-button" id="open-settings" type="button" aria-label="调整时间" title="调整时间">🗓️</button>
     </section>
 
     <div class="dialog-backdrop" id="settings-backdrop" hidden>
     <section class="form-card" role="dialog" aria-modal="true" aria-labelledby="settings-title">
-      <button class="close-dialog" id="close-settings" type="button" aria-label="Đóng">×</button>
-      <div class="section-heading"><div><span class="eyebrow">THỜI GIAN CHUNG CỦA HAI BẠN</span><h2>Khi nào bắt đầu giận?</h2></div><span class="calendar-icon">🗓️</span></div>
-      <p class="form-hint" id="settings-title">Chỉ cần nhập một khoảng thời gian giận chung cho cả hai nhé.</p>
+      <button class="close-dialog" id="close-settings" type="button" aria-label="关闭">×</button>
+      <div class="section-heading"><div><span class="eyebrow">你们共同的时间</span><h2>从什么时候开始生气？</h2></div><span class="calendar-icon">🗓️</span></div>
+      <p class="form-hint" id="settings-title">只需填写你们两个人闹别扭的时间段哦。</p>
       <div class="shared-time-fields">
-        <label for="anger-start">Bắt đầu giận <em>*</em></label>
+        <label for="anger-start">开始生气 <em>*</em></label>
         <input id="anger-start" type="datetime-local" required>
-        <label for="anger-end">Kết thúc giận <small>(để trống nếu vẫn đang giận)</small></label>
+        <label for="anger-end">结束生气 <small>（还在生气的话可以留空）</small></label>
         <input id="anger-end" type="datetime-local">
       </div>
       <p class="form-error" id="form-error" role="alert"></p>
-      <button class="reset-button" id="reset-button" type="button">Xóa thời gian</button>
-      <button class="copy-link-button" id="copy-link-button" type="button">Sao chép link chia sẻ</button>
+      <button class="reset-button" id="reset-button" type="button">清除时间</button>
+      <button class="copy-link-button" id="copy-link-button" type="button">复制分享链接</button>
     </section>
     </div>
 
-    <section class="music-card" aria-label="Điều khiển nhạc">
-      <button id="music-toggle" class="music-toggle is-playing" type="button" aria-label="Tắt nhạc" aria-pressed="true">
+    <section class="music-card" aria-label="音乐控制">
+      <button id="music-toggle" class="music-toggle is-playing" type="button" aria-label="关闭音乐" aria-pressed="true">
         <span class="music-toggle-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="speaker-shape" d="M4 10v4h4l5 4V6l-5 4H4Z"/><path class="sound-wave" d="M16 9a5 5 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/><path class="mute-slash" d="m16 9 5 6m0-6-5 6"/></svg></span>
-        <span id="music-label">Tắt nhạc</span>
+        <span id="music-label">关闭音乐</span>
       </button>
       <div class="player-wrap" id="player-wrap">
         <audio id="background-music" src="assets/audio/抖音《客官不可以》小凌、徐良【動態歌詞Lyrics】.mp3" autoplay loop preload="auto"></audio>
       </div>
     </section>
-    <footer>Giận một chút thôi, thương nhau thật lâu nhé 💞</footer>
+    <footer>只闹一会儿别扭，要一直相爱哦 💞</footer>
   </main>
   <script src="gian-nhau.js"></script>
 </body>

@@ -48,12 +48,12 @@
     const display = document.getElementById('start-date-value');
     const date = startField.value ? new Date(startField.value) : null;
     if (!date || Number.isNaN(date.getTime())) {
-      stamp.textContent = 'NGÀY BẮT ĐẦU CHƯA CHỌN';
-      display.textContent = 'Chọn thời gian ở biểu tượng lịch';
+      stamp.textContent = '尚未选择开始日期';
+      display.textContent = '点击日历图标选择时间';
       return;
     }
-    stamp.textContent = new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }).format(date).replaceAll('/', ' · ');
-    display.textContent = new Intl.DateTimeFormat('vi-VN', { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
+    stamp.textContent = new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(date);
+    display.textContent = new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' }).format(date);
   }
   function updateTimer() {
     clearInterval(tick);
@@ -63,17 +63,17 @@
     if (!start) { showBlank(); return; }
     if (start > Date.now()) {
       showBlank();
-      error.textContent = 'Thời gian bắt đầu không thể ở trong tương lai.';
+      error.textContent = '开始时间不能晚于当前时间。';
       return;
     }
     if (end && end < start) {
       showBlank();
-      error.textContent = 'Thời gian kết thúc cần sau thời gian bắt đầu.';
+      error.textContent = '结束时间不能早于开始时间。';
       return;
     }
     const render = () => {
       const total = Math.max(0, Math.floor(((end ?? Date.now()) - start) / 1000));
-      document.getElementById('total-seconds').textContent = total.toLocaleString('vi-VN');
+      document.getElementById('total-seconds').textContent = total.toLocaleString('zh-CN');
       units[0].textContent = String(Math.floor(total / 86400)).padStart(2, '0');
       units[1].textContent = String(Math.floor(total / 3600) % 24).padStart(2, '0');
       units[2].textContent = String(Math.floor(total / 60) % 60).padStart(2, '0');
@@ -101,7 +101,7 @@
       const shareUrl = window.location.href;
       try {
         await navigator.clipboard.writeText(shareUrl);
-        button.textContent = 'Đã sao chép link ✓';
+        button.textContent = '已复制链接 ✓';
         setTimeout(() => { button.textContent = originalLabel; }, 1800);
       } catch (_) {
         let fallback = button.parentElement.querySelector('.share-url-fallback');
@@ -110,14 +110,14 @@
           fallback.className = 'share-url-fallback';
           fallback.type = 'text';
           fallback.readOnly = true;
-          fallback.setAttribute('aria-label', 'Link chia sẻ, nhấn giữ để sao chép');
+          fallback.setAttribute('aria-label', '分享链接，长按即可复制');
           button.insertAdjacentElement('afterend', fallback);
         }
         fallback.value = shareUrl;
         fallback.hidden = false;
         fallback.focus();
         fallback.select();
-        button.textContent = 'Link hiện bên dưới ↓';
+        button.textContent = '链接显示在下方 ↓';
       }
     });
   });
@@ -140,8 +140,8 @@
   const musicLabel = document.getElementById('music-label');
   function setMusicState(playing) {
     musicButton.setAttribute('aria-pressed', String(playing));
-    musicButton.setAttribute('aria-label', playing ? 'Tắt nhạc' : 'Bật nhạc');
-    musicLabel.textContent = playing ? 'Tắt nhạc' : 'Bật nhạc';
+    musicButton.setAttribute('aria-label', playing ? '关闭音乐' : '开启音乐');
+    musicLabel.textContent = playing ? '关闭音乐' : '开启音乐';
     musicButton.classList.toggle('is-playing', playing);
   }
   audio.addEventListener('play', () => setMusicState(true));
