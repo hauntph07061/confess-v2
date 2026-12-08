@@ -3,6 +3,7 @@
   const endField = document.getElementById('anger-end');
   const error = document.getElementById('form-error');
   const units = ['days', 'hours', 'minutes', 'seconds'].map(id => document.getElementById(id));
+  const defaultStart = '2026-12-03T21:43';
   let tick;
 
   const sharedParams = new URLSearchParams(window.location.hash.slice(1));
@@ -11,7 +12,9 @@
     const key = field === startField ? 'start' : 'end';
     const sharedValue = sharedParams.get(key);
     const saved = localStorage.getItem(`gian-nhau-${field.id}`);
-    field.value = hasSharedTime ? (sharedValue || '') : (saved || '');
+    field.value = hasSharedTime
+      ? (sharedValue || '')
+      : (saved || (field === startField ? defaultStart : ''));
     const saveField = () => {
       if (field.value) localStorage.setItem(`gian-nhau-${field.id}`, field.value);
       else localStorage.removeItem(`gian-nhau-${field.id}`);
@@ -84,10 +87,10 @@
   }
 
   document.getElementById('reset-button').addEventListener('click', () => {
-    [startField, endField].forEach(field => {
-      field.value = '';
-      localStorage.removeItem(`gian-nhau-${field.id}`);
-    });
+    startField.value = defaultStart;
+    endField.value = '';
+    localStorage.setItem(`gian-nhau-${startField.id}`, defaultStart);
+    localStorage.removeItem(`gian-nhau-${endField.id}`);
     updateShareLink();
     updateStartDate();
     updateTimer();
